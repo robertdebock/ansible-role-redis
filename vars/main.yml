@@ -11,6 +11,13 @@ _redis_packages:
 
 redis_packages: "{{ _redis_packages[ansible_facts['distribution']] | default(_redis_packages[ansible_facts['os_family']]) | default(_redis_packages['default']) }}"
 
+_redis_template_distribution:
+  AlmaLinux: Rocky
+  OracleLinux: Rocky
+  RedHat: Rocky
+
+redis_template_distribution: "{{ _redis_template_distribution[ansible_facts['distribution']] | default(ansible_facts['distribution']) }}"
+
 _redis_configuration_directory:
   default: /etc
   Debian: /etc/redis
