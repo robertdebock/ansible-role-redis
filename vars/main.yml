@@ -8,6 +8,8 @@ _redis_packages:
     - redis-server
   Fedora:
     - valkey
+  Archlinux:
+    - valkey
 
 redis_packages: "{{ _redis_packages[ansible_facts['distribution']] | default(_redis_packages[ansible_facts['os_family']]) | default(_redis_packages['default']) }}"
 
@@ -15,6 +17,7 @@ _redis_template_distribution:
   AlmaLinux: Rocky
   OracleLinux: Rocky
   RedHat: Rocky
+  Archlinux: Fedora
 
 redis_template_distribution: "{{ _redis_template_distribution[ansible_facts['distribution']] | default(ansible_facts['distribution']) }}"
 
@@ -22,6 +25,7 @@ _redis_configuration_directory:
   default: /etc
   Debian: /etc/redis
   Fedora: /etc/valkey
+  Archlinux: /etc/valkey
   Suse: /etc/redis
 
 redis_configuration_directory: "{{ _redis_configuration_directory[ansible_facts['distribution']] | default(_redis_configuration_directory[ansible_facts['os_family']]) | default(_redis_configuration_directory['default']) }}"
@@ -29,6 +33,7 @@ redis_configuration_directory: "{{ _redis_configuration_directory[ansible_facts[
 _redis_configuration_file:
   default: redis.conf
   Fedora: valkey.conf
+  Archlinux: valkey.conf
   Suse: default.conf
 
 redis_configuration_file: "{{ _redis_configuration_file[ansible_facts['distribution']] | default(_redis_configuration_file[ansible_facts['os_family']]) | default(_redis_configuration_file['default']) }}"
@@ -37,6 +42,7 @@ _redis_owner:
   default: redis
   Alpine: root
   Fedora: valkey
+  Archlinux: valkey
   Suse: root
 
 redis_owner: "{{ _redis_owner[ansible_facts['distribution']] | default(_redis_owner[ansible_facts['os_family']]) | default(_redis_owner['default']) }}"
@@ -45,6 +51,7 @@ _redis_group:
   default: root
   Debian: redis
   Fedora: valkey
+  Archlinux: valkey
   Suse: redis
 
 redis_group: "{{ _redis_group[ansible_facts['distribution']] | default(_redis_group[ansible_facts['os_family']]) | default(_redis_group['default']) }}"
@@ -59,6 +66,7 @@ _redis_service:
   default: redis
   Debian: redis-server
   Fedora: valkey
+  Archlinux: valkey
   Suse: redis@default
 
 redis_service: "{{ _redis_service[ansible_facts['distribution']] | default(_redis_service[ansible_facts['os_family']]) | default(_redis_service['default']) }}"
