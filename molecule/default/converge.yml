@@ -1,8 +1,24 @@
----
 - name: Converge
   hosts: all
   become: true
   gather_facts: true
-
-  roles:
-    - role: robertdebock.redis
+  tasks:
+  - name: Converge with debug
+    block:
+    - name: Include robertdebock.redis
+      ansible.builtin.include_role:
+        name: robertdebock.redis
+    rescue:
+    - name: DEBUG status
+      ansible.builtin.shell: systemctl status valkey --no-pager -l 2>&1 | tail -30;
+        echo ---; journalctl -u valkey --no-pager -n 60 2>&1; echo ---; ls -la /etc/valkey
+        /var/lib/valkey; valkey-server --version 2>&1 | tail -30
+      register: dbg
+      changed_when: false
+      failed_when: false
+    - name: DEBUG print
+      ansible.builtin.debug:
+        msg: '{{ dbg.stdout_lines }}'
+    - name: DEBUG fail
+      ansible.builtin.fail:
+        msg: role failed (debug branch)
